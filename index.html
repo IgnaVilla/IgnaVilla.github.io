@@ -540,7 +540,7 @@ const sevenDays = {
     "But that's not all. I wanted the game to have an original dialogue mechanic: a bullet-hell survival where you have to fight to obtain the outcome you desire, instead of throwing a die and hoping for the best.",
     { loop: encodeURI(G7 + "Minigame CHoice.mp4") },
     "<b class=\"sub\">Exploration.</b> This game has a heavy dialogue theme that tackles depression and despair, so I wanted to create a place for hope to contrast it. That is why I created an isometric exploration, where you explore a happy and lively village and engage with people from your past.",
-    { loop: encodeURI(G7 + "Enviroment.mp4") },
+    { loop: encodeURI(G7 + "Enviroment.mp4"), speed: 2 },
     "Not only that: I wanted the movement to reflect how difficult it is to use a wheelchair. That is why movement is controlled by dragging the mouse, which makes it slow and tiring, so the player can feel the tiredness and the frustration of a wheelchair.",
     { loop: encodeURI(G7 + "Movement.mp4") },
     { text: "<b class=\"sub\">Map design.</b> With this difficult and unique movement, I needed a map that would be both hard and enjoyable. That is why the village has many vertical levels where the player has to struggle up the ramps, but can find joy and relief when rolling down one.", image: encodeURI(G7 + "7DaysMap.webp") },
@@ -562,7 +562,7 @@ const pitOut = {
   before: [ "<b>The goal.</b> The goal of this project was to create a simple but original new mechanic in a week: an explosion that you control with your mouse. From there I kept adding supporting systems to empower it, like wall climbing, ambient explosions and the checkpoint placer." ],
   details: [
     "<b>The idea.</b> PitOut is a journey that feels like a never-ending pit. You start at rock bottom, and every time you get through one challenge, a new one appears. Think of the technical platforming of Celeste with the long journey of Getting Over It.",
-    "<b>Main mechanic: the explosion.</b><br>I wanted to explore an interesting way of using the mouse in a 2D platformer: intuitive to use, hard to master. The position of the mouse sets the center of the explosion, and the distance and position of the player relative to it determine how far they will go. The game feel turned out so good that testers started juggling the player in the air just for fun.",
+    "<b>Main mechanic: the explosion.</b><br>I wanted to explore an interesting way of using the mouse in a 2D platformer: intuitive to use, hard to master. The position of the mouse sets the center of the explosion, and the distance and position of the player relative to it determine how far they will go.",
     { loop: encodeURI(GP + "PitOut Explotion.mp4"), size: "half" },
     "<b>Secondary mechanic: the climb.</b><br>This game was meant to be a challenge, so the explosion alone didn't feel like you were pulling yourself out of the pit. That's why I made the climbing mechanic (W + Space), and combining it with the explosion resulted in a deeper game loop.",
     { loop: encodeURI(GP + "PitOut Climb.mp4"), size: "half" },
@@ -790,7 +790,7 @@ function mediaHTML(m, alt){
     return `<div class="game"><iframe src="${u}" title="${alt} in 3D" loading="lazy" allow="autoplay; fullscreen; xr-spatial-tracking" allowfullscreen></iframe></div><p class="game-note">Drag to turn the model around. <a href="https://sketchfab.com/3d-models/${m.sketchfab}" target="_blank" rel="noopener">Open it in its own tab</a>.</p>`;
   }
   if (m.game) return `<div class="game"><button type="button" class="game-play" data-game="${m.game}" aria-label="Play ${alt} here"><img src="${m.poster}" alt=""><span class="game-btn">&#9654; Play it here</span></button></div><p class="game-note">${m.note || "Made for a computer: mouse and keyboard."} <a href="${m.game}" target="_blank" rel="noopener">Open it in its own tab</a>.</p>`;
-  if (m.loop) return `<video class="gif" src="${m.loop}" autoplay loop muted playsinline preload="auto" disablepictureinpicture aria-label="${alt}"></video>`;   // plays by itself, like a GIF
+  if (m.loop) return `<video class="gif"${m.speed ? ` data-speed="${m.speed}"` : ""} src="${m.loop}" autoplay loop muted playsinline preload="auto" disablepictureinpicture aria-label="${alt}"></video>`;   // plays by itself, like a GIF
   if (m.iframe) return `<div class="embed"><iframe src="${m.iframe}" title="${m.title || alt}" allowfullscreen loading="lazy"></iframe></div>`;
   if (m.youtube !== undefined) return m.youtube
     ? `<div class="video"><iframe src="https://www.youtube.com/embed/${m.youtube}" title="${alt} video" allowfullscreen loading="lazy"></iframe></div>`
@@ -865,7 +865,7 @@ function showProject(i){
   inner.innerHTML = projectHTML(currentContent.projects[i]);
   track("project/" + currentContent.projects[i].title);
   const gifs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.play().catch(() => {}); else e.target.pause(); }), { threshold: .15 });
-  inner.querySelectorAll("video.gif").forEach(v => gifs.observe(v));
+  inner.querySelectorAll("video.gif").forEach(v => { if (v.dataset.speed) { const r = +v.dataset.speed; v.playbackRate = r; v.addEventListener("loadedmetadata", () => { v.playbackRate = r; }); v.addEventListener("play", () => { v.playbackRate = r; }); } gifs.observe(v); });
   panel.classList.add("detailing"); inner.scrollTop = 0;
   document.getElementById("back").focus({ preventScroll: true });
 }
