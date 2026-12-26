@@ -122,6 +122,7 @@ body.locked{ overflow:hidden; }
 .back:hover, .back:focus-visible{ background:var(--title); color:#1F2A36; outline:none; }
 .detail{ width:100%; max-width:1000px; margin:0 auto; }
 .detail h2{ text-align:center; }
+.detail h2 .title-img{ width:min(560px,100%); height:auto; display:block; margin:0 auto; }
 .detail .summary{ margin:.3em auto 1.1em; font-size:1.6em; line-height:1.35; color:#E4EAF0; max-width:46ch; text-align:center; text-shadow:0 1px 6px rgba(0,0,0,.5); }
 .detail .lead{ margin:0 0 1.2em; }
 .detail .lead img, .detail .lead .video{ aspect-ratio:16/9; width:100%; object-fit:cover; border-radius:10px; display:block; background:#000; }
@@ -506,30 +507,34 @@ const cvInfo = {
 const G7 = "Portfolio Images/GameDesign/7Days/";
 const sevenDays = {
   title: "7 Days",
-  summary: "A dialogue prototype where choosing what to say isn't enough: you have to survive inside the character's mind to get the outcome you picked.",
-  thumb: { video: encodeURI(G7 + "7DaysVideo.mp4"), poster: encodeURI(G7 + "7DaysPoster.webp") },
-  card:  { image: encodeURI(G7 + "7DaysImage3.webp") },        // box picture; the video plays on hover
-  leadSize: "small",
-  afterLead: [ { game: encodeURI(G7 + "7 Days Web Build/index.html"), poster: encodeURI(G7 + "7DaysImage3.webp") } ],   // the playable build, right under the video
-  meta: { Type: "Prototype", Engine: "Unity", "Narrative tool": "Articy:Draft 3" },
-  // details: text (HTML allowed) or { image } shown in the order written here.
+  titleImage: encodeURI(G7 + "7DaysTitle.webp"),     // the game's logo replaces the plain title
+  summary: "A story-driven adventure about choices, friendship, loss and finding hope. Instead of rolling dice, you fight for every choice in a bullet-hell minigame inside the character's mind.",
+  thumb: { video: encodeURI(G7 + "7DaysVideo.mp4"), poster: encodeURI(G7 + "7DaysPoster.webp") },   // plays on the card; the trailer is the lead
+  card:  { image: encodeURI(G7 + "7DaysImage3.webp") },
+  lead:  { youtube: "l2tMBR-d4iI" },
+  afterLead: [ { game: encodeURI(G7 + "7 Days Web Build/index.html"), poster: encodeURI(G7 + "7DaysImage3.webp") } ],   // the playable build, right under the trailer
+  meta: { Type: "Team game (Episode 1)", Team: "6 people, 11 weeks", Engine: "Unity", "Narrative tool": "Articy:Draft 3" },
   details: [
-    "<b>Minigame mechanics:</b><br>Saying the right thing is not always easy in real life, but in games it usually is, or a dice decides for you. Here the player carries the responsibility and the pressure of the outcome. When you pick an option you enter the character's brain, where your own mind fights against you: move the dialogue option around to dodge the obstacles. Each hit destroys a piece of you, and if nothing is left you have no choice but to say something you may regret.",
+    "<i>\u201CThat will be enough,\u201D<br>\u201Cto discover whether this little life of yours is still worth th\u2014\u201D</i>",
+    "<b>About the game.</b> What if you had only seven days to find a reason to keep moving forward? Seven Days is a story-driven adventure about choices, friendship, loss, and finding hope when everything seems to have fallen apart. In this first episode, you experience the first day.",
+    "<b>Fight for your choices.</b> Making the right decisions shouldn't be that easy. Instead of rolling some dice that will decide your outcome, you have to fight for yours in a bullet-hell game, where you move your choice around to survive.",
+    "Explore a colourful village, reconnect with old friends, uncover forgotten memories, and face Eribus, the mysterious black cat that visits you every night and judges your day-to-day actions. You have seven days. How will you spend them?",
     { image: encodeURI(G7 + "7DaysImage4.webp") },
-    "<b>Story.</b> You play as a girl who is recovering from a life-changing accident. Before it, she was vibrant, athletic and defined by her passion for climbing. After losing the ability to walk, that identity collapsed: she stopped training, stopped answering calls, stopped leaving the house. The story picks up at her lowest point, where the weight of what she has lost feels unbearable.",
-    "Her depression takes the physical form of a black cat. It talks to her, pesters her and pushes her towards giving up. In a moment of desperation, she asks for one last chance at life: seven days to actually try to live again before she has to face the cat for good.",
+    "<b>The story.</b> You start the story in the darkest moment of Ann, an adventurous mountain climber with big dreams and an even bigger determination to reach the top. She makes a deal with Eribus, the cat that has been following her all her life: \u201CYou have seven days.\u201D As the days pass, Ann explores the village, meets people carrying their own struggles, and discovers memories she thought she had forgotten. But every night, she must return to the dream world and face the cat. Will she accept the cat's words, or find a reason to fight for a different future?",
     { image: encodeURI(G7 + "7DaysImage3.webp") },
+    "<b>Development history.</b> Seven Days started as a group project developed over 11 weeks by a team of 6 members. We worked together four days a week, combining our skills and ideas to bring the world, characters, mechanics, and story to life. Every team member contributed to bringing Seven Days closer to reality, making it a project we could learn from, experiment with, and be proud of.",
+    "<b>The team.</b><br>Programmers &amp; design: Ignacio Urbina Villanueva, Jozua Standaert<br>Artists: Gianluca Gardner, Kasper Verbiest, Luka Mila\u0161i\u016Bt\u0117, Emilija Juknyt\u0117<br>Composer: Noor Haentjens<br>Writer: Sofia Benesty",
+    { image: encodeURI(G7 + "FIITSLogo.webp"), size: "half" },
+    "Thank you for taking the time to experience Seven Days. We hope you enjoy the journey.",
+    // --- Below: the earlier prototype texts, kept until the "what I did" sections are written ---
+    "<b>Minigame mechanics:</b><br>Saying the right thing is not always easy in real life, but in games it usually is, or a dice decides for you. Here the player carries the responsibility and the pressure of the outcome. When you pick an option you enter the character's brain, where your own mind fights against you: move the dialogue option around to dodge the obstacles. Each hit destroys a piece of you, and if nothing is left you have no choice but to say something you may regret.",
     "<b>Dialogue.</b> As you advance the dialogue, the camera angle and the characters' body posture change, so the scene feels more like a movie or a comic. The characters can also easily change their body language and facial expressions to react accordingly to your dialogue options.",
     { image: encodeURI(G7 + "7DaysImage1.webp") },
     "<b>Programming.</b> An interactive dialogue system in Unity that links the writing in Articy:Draft 3 with custom gameplay logic: dialogue choices trigger skill-based minigames, and the player's success or failure decides which branch of the conversation plays.",
-    "<b>Exploration.</b> In the full game, exploration is the glue that connects all these interactions. You explore a remote coastal village and meet interesting people who each carry their own struggles, expressed in their anomaly appearance (some look like broken glass, a puppet, or a talking tree). The idea is to make this exploration as vibrant and alive as possible.",
+    "<b>Exploration.</b> You explore a remote coastal village and meet interesting people who each carry their own struggles, expressed in their anomaly appearance (some look like broken glass, a puppet, or a talking tree). The idea is to make this exploration as vibrant and alive as possible.",
     { image: encodeURI(G7 + "7DaysImage2.webp") },
-    "<b>More.</b> Obviously, this is just the tip of the iceberg. I have SO MUCH more to talk about, so if you are interested, just ask me about it. I'm always super excited to talk about this passion project of mine.",
-    "Right now I'm working with an incredible team to make this possible. I will update this page on December 15.",
-    "If you want a little preview of what we are doing right now, check out our <a href=\"https://miro.com/app/board/uXjVHBHhyZU=/?share_link_id=728127241735\" target=\"_blank\" rel=\"noopener\">Miro board</a>:",
-    { iframe: "https://miro.com/app/live-embed/uXjVHBHhyZU=/?embedAutoplay=true", title: "7 Days board on Miro" },
   ],
-  links: [ { label: "itch.io", url: "https://ignavilla.itch.io/unreachedpeak" } ],
+  links: [ { label: "itch.io", url: "https://jukne.itch.io/seven-days" } ],
 };
 
 const GP = "Portfolio Images/GameDesign/Pit Out/";
@@ -800,7 +805,7 @@ const titled = t => t.replace(/^(<b>[^<]*<\/b>)\s+/, "$1<br>");
 // One project, open: everything about it.
 function projectHTML(p){
   return `<article class="detail">
-    <h2 id="ptitle">${p.title}</h2>
+    <h2 id="ptitle">${p.titleImage ? `<img class="title-img" src="${p.titleImage}" alt="${p.title}">` : p.title}</h2>
     <p class="summary">${p.summary}</p>
     ${(p.before || []).map(t => `<p>${titled(t)}</p>`).join("")}
     <div class="lead${p.leadSize === "small" ? " small" : ""}">${mediaHTML(p.lead || p.thumb || { image: "" }, p.title)}</div>
