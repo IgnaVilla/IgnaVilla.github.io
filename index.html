@@ -540,7 +540,7 @@ const sevenDays = {
     "But that's not all. I wanted the game to have an original dialogue mechanic: a bullet-hell survival where you have to fight to obtain the outcome you desire, instead of throwing a die and hoping for the best.",
     { loop: encodeURI(G7 + "Minigame CHoice.mp4") },
     "<b class=\"sub\">Exploration.</b> This game has a heavy dialogue theme that tackles depression and despair, so I wanted to create a place for hope to contrast it. That is why I created an isometric exploration, where you explore a happy and lively village and engage with people from your past.",
-    { loop: encodeURI(G7 + "Enviroment.mp4") },
+    { loop: encodeURI(G7 + "Enviroment.mp4"), speed: 2 },
     "Not only that: I wanted the movement to reflect how difficult it is to use a wheelchair. That is why movement is controlled by dragging the mouse, which makes it slow and tiring, so the player can feel the tiredness and the frustration of a wheelchair.",
     { loop: encodeURI(G7 + "Movement.mp4") },
     { text: "<b class=\"sub\">Map design.</b> With this difficult and unique movement, I needed a map that would be both hard and enjoyable. That is why the village has many vertical levels where the player has to struggle up the ramps, but can find joy and relief when rolling down one.", image: encodeURI(G7 + "7DaysMap.webp") },
@@ -558,11 +558,11 @@ const pitOut = {
   thumb: { video: encodeURI(GP + "Gameplay Trailer.mp4"), poster: encodeURI(GP + "poster.webp") },
   lead:  { game: encodeURI(GP + "PitOUT Web Build/index.html"), poster: encodeURI(GP + "poster.webp") },   // the playable build; the trailer still plays on the card
   card:  { image: encodeURI(GP + "image3.webp") },
-  meta: { Genre: "2D platformer", "Inspired by": "Celeste, Getting Over It", Format: "Prototype + Game Design Document" },
+  meta: { Genre: "2D platformer", "Inspired by": "Celeste, Getting Over It", Format: "Solo project: prototype and Game Design Document" },
   before: [ "<b>The goal.</b> The goal of this project was to create a simple but original new mechanic in a week: an explosion that you control with your mouse. From there I kept adding supporting systems to empower it, like wall climbing, ambient explosions and the checkpoint placer." ],
   details: [
     "<b>The idea.</b> PitOut is a journey that feels like a never-ending pit. You start at rock bottom, and every time you get through one challenge, a new one appears. Think of the technical platforming of Celeste with the long journey of Getting Over It.",
-    "<b>Main mechanic: the explosion.</b><br>I wanted to explore an interesting way of using the mouse in a 2D platformer: intuitive to use, hard to master. The position of the mouse sets the center of the explosion, and the distance and position of the player relative to it determine how far they will go. The game feel turned out so good that testers started juggling the player in the air just for fun.",
+    "<b>Main mechanic: the explosion.</b><br>I wanted to explore an interesting way of using the mouse in a 2D platformer: intuitive to use, hard to master. The position of the mouse sets the center of the explosion, and the distance and position of the player relative to it determine how far they will go.",
     { loop: encodeURI(GP + "PitOut Explotion.mp4"), size: "half" },
     "<b>Secondary mechanic: the climb.</b><br>This game was meant to be a challenge, so the explosion alone didn't feel like you were pulling yourself out of the pit. That's why I made the climbing mechanic (W + Space), and combining it with the explosion resulted in a deeper game loop.",
     { loop: encodeURI(GP + "PitOut Climb.mp4"), size: "half" },
@@ -581,12 +581,13 @@ const breadyOrNot = {
   summary: "A chaotic multiplayer game: bake bread soldiers, punch your rivals and destroy their oven before they destroy yours.",
   thumb: { youtube: "9p7CGt3zE5I" },
   card:  { image: encodeURI(GB + "BreadyOrNotImage3.webp"), video: encodeURI(GB + "BreadyOrNotVideo.mp4") },
-  meta: { Engine: "Unity", Team: "6 students", Duration: "8 weeks", School: "Howest Digital Arts & Entertainment", "My role": "Game design, part of the code, implementation, effects, sound" },
+  meta: { Engine: "Unity", Team: "6 students", Duration: "8 weeks", School: "Howest Digital Arts & Entertainment", "My role": "Gameplay programmer, game feel, balancing" },
   details: [
     "The goal is simple: destroy your rivals' oven before they destroy yours. Gather ingredients across the bakery and bake powerful bread soldiers to attack enemy ovens. Punch opponents to stun them and steal their ingredients, but stay sharp, because the clock is always ticking. Only one baker can rise to the top and become the next boss of the bakery!",
     "Developed over eight weeks by a team of six students as a second-year project at Howest Digital Arts & Entertainment.",
-    "<b>My role.</b> My main focus was implementing all the assets and code: making sure everything worked, playtesting it, and adding all the visual effects to make it feel good. I also wrote code and designed the game together with my amazing teammates.",
+    "<b>My role.</b> I worked as a Gameplay Programmer. I programmed the gameplay and implemented all the game's assets in the engine. I also focused on game feel and clarity, making actions satisfying to perform and easy for the player to read. Alongside this, I contributed to the game design, helping to balance the experience.",
   ],
+  mediaCols: 2,   // pictures two by two
   media: [
     { image: encodeURI(GB + "BreadyOrNotImage1.webp") },
     { image: encodeURI(GB + "BreadyOrNotImage2.webp") },
@@ -644,7 +645,8 @@ const sandstorm = {
   title: "Sandstorm",
   summary: "A slave on an abandoned prison planet learns she descends from one of the Four Horsemen, but all she cares about is surviving another day.",
   thumb: { video: encodeURI(GW + "SandStorm/sandstorm.mp4"), poster: encodeURI(GW + "SandStorm/poster.webp") },
-  card:  { image: SS("Characters 0"), video: encodeURI(GW + "SandStorm/sandstorm.mp4") },   // the box shows Characters 0 and plays the video when the mouse is over it
+  card:  { image: SS("Characters 0"), video: encodeURI(GW + "SandStorm/sandstorm.mp4") },
+  noLead: true,   // no video at the top of the page   // the box shows Characters 0 and plays the video when the mouse is over it
   details: [
     "The Four Horsemen failed in their mission. Some survived the apocalypse, and hundreds of years later civilization has reoccupied the galaxy.",
     "Ann is no one. She is just the slave of a merchant on an abandoned prison planet. Things like destiny, or good and bad, don't concern her, especially when a weird guy who has been looking for her all over the galaxy tells her that she is the descendant of one of the Horsemen. That doesn't matter: the only thing that matters is surviving another day.",
@@ -789,7 +791,7 @@ function mediaHTML(m, alt){
     return `<div class="game"><iframe src="${u}" title="${alt} in 3D" loading="lazy" allow="autoplay; fullscreen; xr-spatial-tracking" allowfullscreen></iframe></div><p class="game-note">Drag to turn the model around. <a href="https://sketchfab.com/3d-models/${m.sketchfab}" target="_blank" rel="noopener">Open it in its own tab</a>.</p>`;
   }
   if (m.game) return `<div class="game"><button type="button" class="game-play" data-game="${m.game}" aria-label="Play ${alt} here"><img src="${m.poster}" alt=""><span class="game-btn">&#9654; Play it here</span></button></div><p class="game-note">${m.note || "Made for a computer: mouse and keyboard."} <a href="${m.game}" target="_blank" rel="noopener">Open it in its own tab</a>.</p>`;
-  if (m.loop) return `<video class="gif" src="${m.loop}" autoplay loop muted playsinline preload="auto" disablepictureinpicture aria-label="${alt}"></video>`;   // plays by itself, like a GIF
+  if (m.loop) return `<video class="gif"${m.speed ? ` data-speed="${m.speed}"` : ""} src="${m.loop}" autoplay loop muted playsinline preload="auto" disablepictureinpicture aria-label="${alt}"></video>`;   // plays by itself, like a GIF
   if (m.iframe) return `<div class="embed"><iframe src="${m.iframe}" title="${m.title || alt}" allowfullscreen loading="lazy"></iframe></div>`;
   if (m.youtube !== undefined) return m.youtube
     ? `<div class="video"><iframe src="https://www.youtube.com/embed/${m.youtube}" title="${alt} video" allowfullscreen loading="lazy"></iframe></div>`
@@ -822,7 +824,7 @@ function projectHTML(p){
     <h2 id="ptitle">${p.titleImage ? `<img class="title-img" src="${p.titleImage}" alt="${p.title}">` : p.title}</h2>
     <p class="summary">${p.summary}</p>
     ${(p.before || []).map(t => `<p>${titled(t)}</p>`).join("")}
-    <div class="lead${p.leadSize === "small" ? " small" : ""}">${mediaHTML(p.lead || p.thumb || { image: "" }, p.title)}</div>
+    ${p.noLead ? "" : `<div class="lead${p.leadSize === "small" ? " small" : ""}">${mediaHTML(p.lead || p.thumb || { image: "" }, p.title)}</div>`}
     ${(p.afterLead || []).map(m => mediaHTML(m, p.title)).join("")}
     ${Object.keys(p.meta || {}).length ? `<div class="meta">${Object.entries(p.meta).map(([k,v]) => `<div><b>${k}</b>${v}</div>`).join("")}</div>` : ""}
     ${(p.links || []).length ? `<div class="links"><span class="links-label">${p.linksLabel || "YOU CAN PLAY IT ON"}</span>${p.links.map(l => `<a href="${l.url}" target="_blank" rel="noopener">${l.label}</a>`).join("")}</div>` : ""}
@@ -831,7 +833,7 @@ function projectHTML(p){
       : t.pair ? `<div class="media figure pair">${t.pair.map(m => `<div>${mediaHTML(m, p.title)}</div>`).join("")}</div>`
       : t.text ? `<div class="media figure split"><p>${titled(t.text)}</p><div>${mediaHTML(t, p.title + " screenshot")}</div></div>`
       : `<div class="media figure${t.size === "half" ? " half" : ""}">${mediaHTML(t, p.title + " screenshot")}</div>`).join("")}
-    ${(p.media || []).length ? `<div class="media">${p.media.map(m => mediaHTML(m, p.title + " screenshot")).join("")}</div>` : ""}
+    ${(p.media || []).length ? `<div class="media"${p.mediaCols ? ` style="grid-template-columns:repeat(${p.mediaCols},minmax(0,1fr))"` : ""}>${p.media.map(m => mediaHTML(m, p.title + " screenshot")).join("")}</div>` : ""}
   </article>`;
 }
 function aboutHTML(c){
@@ -864,7 +866,7 @@ function showProject(i){
   inner.innerHTML = projectHTML(currentContent.projects[i]);
   track("project/" + currentContent.projects[i].title);
   const gifs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.play().catch(() => {}); else e.target.pause(); }), { threshold: .15 });
-  inner.querySelectorAll("video.gif").forEach(v => gifs.observe(v));
+  inner.querySelectorAll("video.gif").forEach(v => { if (v.dataset.speed) { const r = +v.dataset.speed; v.playbackRate = r; v.addEventListener("loadedmetadata", () => { v.playbackRate = r; }); v.addEventListener("play", () => { v.playbackRate = r; }); } gifs.observe(v); });
   panel.classList.add("detailing"); inner.scrollTop = 0;
   document.getElementById("back").focus({ preventScroll: true });
 }
