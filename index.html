@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ignacio — Portfolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700&family=Caveat:wght@500;700&family=Lora:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Lora:wght@400;500;700&family=Patrick+Hand&display=swap" rel="stylesheet">
 <style>
 /* ─── look & feel ────────────────────────────────────────────── */
 :root{
@@ -27,7 +27,7 @@ html{ scroll-padding-top: env(safe-area-inset-top,0px); }
 html,body{ margin:0; min-height:100%; }
 body{
   background:var(--bg); color:var(--ink);
-  font-family:"Outfit","Segoe UI",system-ui,-apple-system,sans-serif; font-weight:300; line-height:1.55;
+  font-family:"Lora",Georgia,serif; font-weight:400; line-height:1.55;
 }
 body.locked{ overflow:hidden; }
 .sr-only{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); }
@@ -164,7 +164,7 @@ body.locked{ overflow:hidden; }
 .panel .detail p{ font-size:19px; }
 .panel .detail p a{ color:var(--title); font-weight:500; }
 .panel .detail p:has(> b:first-child){ margin-top:2em; }
-.panel .detail p > b:first-child{ font-family:"Lora",Georgia,serif; font-weight:700; font-size:1.22em; display:inline-block; padding-bottom:.1em; margin-bottom:.45em; border-bottom:2px solid var(--title); }   /* the little title of each section, with a line under it */
+.panel .detail p > b:first-child{ font-family:"Patrick Hand","Segoe Print",cursive; font-weight:400; font-size:1.65em; text-transform:uppercase; letter-spacing:.04em; color:#8CC8FF; display:inline-block; padding-bottom:.1em; margin-bottom:.45em; border-bottom:2px solid #8CC8FF; }   /* the little title of each section, with a line under it */
 .panel .meta{ display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:10px 20px; margin:0 0 18px; padding:12px 14px; border-radius:10px; background:color-mix(in srgb,var(--panel-ink) 6%,transparent); font-size:15px; }
 .panel .meta b{ display:block; font-weight:500; color:var(--panel-muted); font-size:13px; }
 .panel .media{ display:grid; gap:14px; margin:6px 0 0; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); }
