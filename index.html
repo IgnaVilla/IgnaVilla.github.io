@@ -558,7 +558,7 @@ const pitOut = {
   thumb: { video: encodeURI(GP + "Gameplay Trailer.mp4"), poster: encodeURI(GP + "poster.webp") },
   lead:  { game: encodeURI(GP + "PitOUT Web Build/index.html"), poster: encodeURI(GP + "poster.webp") },   // the playable build; the trailer still plays on the card
   card:  { image: encodeURI(GP + "image3.webp") },
-  meta: { Genre: "2D platformer", "Inspired by": "Celeste, Getting Over It", Format: "Prototype + Game Design Document" },
+  meta: { Genre: "2D platformer", "Inspired by": "Celeste, Getting Over It", Format: "Solo project: prototype and Game Design Document" },
   before: [ "<b>The goal.</b> The goal of this project was to create a simple but original new mechanic in a week: an explosion that you control with your mouse. From there I kept adding supporting systems to empower it, like wall climbing, ambient explosions and the checkpoint placer." ],
   details: [
     "<b>The idea.</b> PitOut is a journey that feels like a never-ending pit. You start at rock bottom, and every time you get through one challenge, a new one appears. Think of the technical platforming of Celeste with the long journey of Getting Over It.",
@@ -581,12 +581,13 @@ const breadyOrNot = {
   summary: "A chaotic multiplayer game: bake bread soldiers, punch your rivals and destroy their oven before they destroy yours.",
   thumb: { youtube: "9p7CGt3zE5I" },
   card:  { image: encodeURI(GB + "BreadyOrNotImage3.webp"), video: encodeURI(GB + "BreadyOrNotVideo.mp4") },
-  meta: { Engine: "Unity", Team: "6 students", Duration: "8 weeks", School: "Howest Digital Arts & Entertainment", "My role": "Game design, part of the code, implementation, effects, sound" },
+  meta: { Engine: "Unity", Team: "6 students", Duration: "8 weeks", School: "Howest Digital Arts & Entertainment", "My role": "Gameplay programmer, game feel, balancing" },
   details: [
     "The goal is simple: destroy your rivals' oven before they destroy yours. Gather ingredients across the bakery and bake powerful bread soldiers to attack enemy ovens. Punch opponents to stun them and steal their ingredients, but stay sharp, because the clock is always ticking. Only one baker can rise to the top and become the next boss of the bakery!",
     "Developed over eight weeks by a team of six students as a second-year project at Howest Digital Arts & Entertainment.",
-    "<b>My role.</b> My main focus was implementing all the assets and code: making sure everything worked, playtesting it, and adding all the visual effects to make it feel good. I also wrote code and designed the game together with my amazing teammates.",
+    "<b>My role.</b> I worked as a Gameplay Programmer. I programmed the gameplay and implemented all the game's assets in the engine. I also focused on game feel and clarity, making actions satisfying to perform and easy for the player to read. Alongside this, I contributed to the game design, helping to balance the experience.",
   ],
+  mediaCols: 2,   // pictures two by two
   media: [
     { image: encodeURI(GB + "BreadyOrNotImage1.webp") },
     { image: encodeURI(GB + "BreadyOrNotImage2.webp") },
@@ -831,7 +832,7 @@ function projectHTML(p){
       : t.pair ? `<div class="media figure pair">${t.pair.map(m => `<div>${mediaHTML(m, p.title)}</div>`).join("")}</div>`
       : t.text ? `<div class="media figure split"><p>${titled(t.text)}</p><div>${mediaHTML(t, p.title + " screenshot")}</div></div>`
       : `<div class="media figure${t.size === "half" ? " half" : ""}">${mediaHTML(t, p.title + " screenshot")}</div>`).join("")}
-    ${(p.media || []).length ? `<div class="media">${p.media.map(m => mediaHTML(m, p.title + " screenshot")).join("")}</div>` : ""}
+    ${(p.media || []).length ? `<div class="media"${p.mediaCols ? ` style="grid-template-columns:repeat(${p.mediaCols},minmax(0,1fr))"` : ""}>${p.media.map(m => mediaHTML(m, p.title + " screenshot")).join("")}</div>` : ""}
   </article>`;
 }
 function aboutHTML(c){
