@@ -645,7 +645,8 @@ const sandstorm = {
   title: "Sandstorm",
   summary: "A slave on an abandoned prison planet learns she descends from one of the Four Horsemen, but all she cares about is surviving another day.",
   thumb: { video: encodeURI(GW + "SandStorm/sandstorm.mp4"), poster: encodeURI(GW + "SandStorm/poster.webp") },
-  card:  { image: SS("Characters 0"), video: encodeURI(GW + "SandStorm/sandstorm.mp4") },   // the box shows Characters 0 and plays the video when the mouse is over it
+  card:  { image: SS("Characters 0"), video: encodeURI(GW + "SandStorm/sandstorm.mp4") },
+  noLead: true,   // no video at the top of the page   // the box shows Characters 0 and plays the video when the mouse is over it
   details: [
     "The Four Horsemen failed in their mission. Some survived the apocalypse, and hundreds of years later civilization has reoccupied the galaxy.",
     "Ann is no one. She is just the slave of a merchant on an abandoned prison planet. Things like destiny, or good and bad, don't concern her, especially when a weird guy who has been looking for her all over the galaxy tells her that she is the descendant of one of the Horsemen. That doesn't matter: the only thing that matters is surviving another day.",
@@ -823,7 +824,7 @@ function projectHTML(p){
     <h2 id="ptitle">${p.titleImage ? `<img class="title-img" src="${p.titleImage}" alt="${p.title}">` : p.title}</h2>
     <p class="summary">${p.summary}</p>
     ${(p.before || []).map(t => `<p>${titled(t)}</p>`).join("")}
-    <div class="lead${p.leadSize === "small" ? " small" : ""}">${mediaHTML(p.lead || p.thumb || { image: "" }, p.title)}</div>
+    ${p.noLead ? "" : `<div class="lead${p.leadSize === "small" ? " small" : ""}">${mediaHTML(p.lead || p.thumb || { image: "" }, p.title)}</div>`}
     ${(p.afterLead || []).map(m => mediaHTML(m, p.title)).join("")}
     ${Object.keys(p.meta || {}).length ? `<div class="meta">${Object.entries(p.meta).map(([k,v]) => `<div><b>${k}</b>${v}</div>`).join("")}</div>` : ""}
     ${(p.links || []).length ? `<div class="links"><span class="links-label">${p.linksLabel || "YOU CAN PLAY IT ON"}</span>${p.links.map(l => `<a href="${l.url}" target="_blank" rel="noopener">${l.label}</a>`).join("")}</div>` : ""}
