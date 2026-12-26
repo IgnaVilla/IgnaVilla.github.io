@@ -164,14 +164,19 @@ body.locked{ overflow:hidden; }
 .panel .detail p{ font-size:19px; }
 .panel .detail p a{ color:var(--title); font-weight:500; }
 .panel .detail p:has(> b:first-child){ margin-top:2em; }
-.panel .detail p > b:first-child{ font-family:"Patrick Hand","Segoe Print",cursive; font-weight:400; font-size:1.65em; text-transform:uppercase; letter-spacing:.04em; color:#8CC8FF; display:inline-block; padding-bottom:.1em; margin-bottom:.45em; border-bottom:2px solid #8CC8FF; }   /* the little title of each section, with a line under it */
+.panel .detail p > b:first-child{ font-family:"Patrick Hand","Segoe Print",cursive; font-weight:400; font-size:1.9em; text-transform:uppercase; letter-spacing:.04em; color:#8CC8FF; display:inline-block; padding-bottom:.1em; margin-bottom:.45em; border-bottom:2px solid #8CC8FF; }   /* the little title of each section, with a line under it */
+.panel .detail p > b.sub:first-child{ font-size:1.3em; }
+@media (max-width:820px){ .panel .media.figure:has(video.gif):not(.half):not(.pair){ width:90%; } .panel .media.figure.pair{ grid-template-columns:1fr; } }
 .panel .meta{ display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:10px 20px; margin:0 0 18px; padding:12px 14px; border-radius:10px; background:color-mix(in srgb,var(--panel-ink) 6%,transparent); font-size:15px; }
 .panel .meta b{ display:block; font-weight:500; color:var(--panel-muted); font-size:13px; }
 .panel .media{ display:grid; gap:14px; margin:6px 0 0; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); }
 .panel .media img, .panel .media .video{ width:100%; border-radius:10px; display:block; max-width:100%; }
 .panel .media.figure{ margin:6px 0 20px; }
 .panel .media.figure.half{ width:50%; }
-.panel .media.figure:has(video.gif){ margin-left:auto; margin-right:auto; }   /* the looping clips sit in the middle */
+.panel .media.figure:has(video.gif):not(.half):not(.pair){ width:60%; margin-left:auto; margin-right:auto; }
+.panel .media.figure.half:has(video.gif){ margin-left:auto; margin-right:auto; }
+.panel .media.figure.pair{ display:grid; grid-template-columns:minmax(0,1.7fr) minmax(0,1fr); gap:clamp(12px,2cqw,28px); align-items:center; }
+.panel .media.figure.pair img{ width:100%; border-radius:10px; display:block; cursor:zoom-in; }   /* the looping clips sit in the middle */
 .panel .media.figure.split{ display:grid; grid-template-columns:minmax(0,1fr) 42%; gap:clamp(14px,2.2cqw,36px); align-items:center; }
 .panel .media.figure.split p{ margin:0; }
 @media (max-width:820px){ .panel .media.figure.half{ width:80%; } .panel .media.figure.split{ grid-template-columns:1fr; } }
@@ -513,30 +518,26 @@ const sevenDays = {
   thumb: { video: encodeURI(G7 + "7DaysVideo.mp4"), poster: encodeURI(G7 + "7DaysPoster.webp") },   // plays on the card; the trailer is the lead
   card:  { image: encodeURI(G7 + "7DaysThumbnail.webp") },
   lead:  { youtube: "l2tMBR-d4iI" },
-  meta: { Type: "Team game (Episode 1)", Team: "6 people, 11 weeks", Engine: "Unity", "Narrative tool": "Articy:Draft 3" },
+  meta: { Team: "6 people, 11 weeks", Engine: "Unity" },
   details: [
+    "<b>About the game.</b> What if you had only seven days to find a reason to keep moving forward? Seven Days is a story-driven adventure about choices, friendship, loss, and finding hope when everything seems to have fallen apart. In this first episode, you experience the first day.",
+    "Explore a colourful village, reconnect with old friends, uncover forgotten memories, and face Eribus, the mysterious black cat that visits you every night and judges your day-to-day actions. You have seven days. How will you spend them?",
     "<b>What I did.</b> For this game I worked on many aspects. I created the idea and a prototype to prove it would work, and when production started I worked mainly as Creative Director and Manager, making my vision a reality with the help of my very talented team. I also had to code and implement about half of the time, because we lacked programmers.",
     "<b>Story.</b>",
-    "<b>Dialogue.</b> I designed the entire story structure, created all of the characters and worked side by side with a writer. I structured and wrote a block of all the cinematic conversations, then handed it to the writer, who cleaned up the dialogue and made the conversations feel more natural and alive.",
-    "<b>Cinematic shots.</b> I posed the characters and the camera for every conversation shot, trying to reflect the emotions I wanted to convey in each dialogue.",
-    { loop: encodeURI(G7 + "7DaysVideo.mp4") },
-    { strip: [ encodeURI(G7 + "7DaysShot01.webp"), encodeURI(G7 + "7DaysShot02.webp"), encodeURI(G7 + "7DaysShot03.webp"), encodeURI(G7 + "7DaysShot04.webp"), encodeURI(G7 + "7DaysShot05.webp") ] },
+    "<b class=\"sub\">Dialogue.</b> I designed the entire story structure, created all of the characters and worked side by side with a writer. I structured and wrote a block of all the cinematic conversations, then handed it to the writer, who cleaned up the dialogue and made the conversations feel more natural and alive.",
+    "<b class=\"sub\">Cinematic shots.</b> I posed the characters and the camera for every conversation shot, trying to reflect the emotions I wanted to convey in each dialogue.",
+    { pair: [ { loop: encodeURI(G7 + "Shots.mp4") }, { image: encodeURI(G7 + "7DaysStoryboard.webp") } ] },
     "<b>Mechanics.</b>",
-    "<b>Dialogue options.</b> This game, like many others, has simple dialogue options that affect how other characters see you or determine the path of your adventure.",
+    "<b class=\"sub\">Dialogue options.</b> This game, like many others, has simple dialogue options that affect how other characters see you or determine the path of your adventure.",
     { loop: encodeURI(G7 + "Normal Choice.mp4") },
     "But that's not all. I wanted the game to have an original dialogue mechanic: a bullet-hell survival where you have to fight to obtain the outcome you desire, instead of throwing a die and hoping for the best.",
     { loop: encodeURI(G7 + "Minigame CHoice.mp4") },
-    "<b>Exploration.</b> This game has a heavy dialogue theme that tackles depression and despair, so I wanted to create a place for hope to contrast it. That is why I created an isometric exploration, where you explore a happy and lively village and engage with people from your past.",
+    "<b class=\"sub\">Exploration.</b> This game has a heavy dialogue theme that tackles depression and despair, so I wanted to create a place for hope to contrast it. That is why I created an isometric exploration, where you explore a happy and lively village and engage with people from your past.",
     { loop: encodeURI(G7 + "Enviroment.mp4") },
     "Not only that: I wanted the movement to reflect how difficult it is to use a wheelchair. That is why movement is controlled by dragging the mouse, which makes it slow and tiring, so the player can feel the tiredness and the frustration of a wheelchair.",
     { loop: encodeURI(G7 + "Movement.mp4") },
-    "<b>Map design.</b> With this difficult and unique movement, I needed a map that would be both hard and enjoyable. That is why the village has many vertical levels where the player has to struggle up the ramps, but can find joy and relief when rolling down one.",
-    "<b>About the game.</b> What if you had only seven days to find a reason to keep moving forward? Seven Days is a story-driven adventure about choices, friendship, loss, and finding hope when everything seems to have fallen apart. In this first episode, you experience the first day.",
-    "<b>Fight for your choices.</b> Making the right decisions shouldn't be that easy. Instead of rolling some dice that will decide your outcome, you have to fight for yours in a bullet-hell game, where you move your choice around to survive.",
-    "Explore a colourful village, reconnect with old friends, uncover forgotten memories, and face Eribus, the mysterious black cat that visits you every night and judges your day-to-day actions. You have seven days. How will you spend them?",
-    { image: encodeURI(G7 + "7DaysImage4.webp") },
+    "<b class=\"sub\">Map design.</b> With this difficult and unique movement, I needed a map that would be both hard and enjoyable. That is why the village has many vertical levels where the player has to struggle up the ramps, but can find joy and relief when rolling down one.",
     "<b>The story.</b> You start the story in the darkest moment of Ann, an adventurous mountain climber with big dreams and an even bigger determination to reach the top. She makes a deal with Eribus, the cat that has been following her all her life: \u201CYou have seven days.\u201D As the days pass, Ann explores the village, meets people carrying their own struggles, and discovers memories she thought she had forgotten. But every night, she must return to the dream world and face the cat. Will she accept the cat's words, or find a reason to fight for a different future?",
-    { image: encodeURI(G7 + "7DaysImage3.webp") },
     "<b>The team.</b><br>Programmers &amp; design: Ignacio Urbina Villanueva, Jozua Standaert<br>Artists: Gianluca Gardner, Kasper Verbiest, Luka Mila\u0161i\u016Bt\u0117, Emilija Juknyt\u0117<br>Composer: Noor Haentjens<br>Writer: Sofia Benesty",
     { image: encodeURI(G7 + "FIITSLogo.webp"), size: "half" },
   ],
@@ -807,7 +808,7 @@ function projectsHTML(c){
     </button>`).join("")}</div>`;
 }
 // A paragraph that starts with a bold title ("The idea.", "Dialogue." ...) puts the title on its own line.
-const titled = t => t.replace(/^(<b>[^<]*<\/b>)\s+/, "$1<br>");
+const titled = t => t.replace(/^(<b[^>]*>[^<]*<\/b>)\s+/, "$1<br>");
 // One project, open: everything about it.
 function projectHTML(p){
   return `<article class="detail">
@@ -820,6 +821,7 @@ function projectHTML(p){
     ${(p.links || []).length ? `<div class="links"><span class="links-label">${p.linksLabel || "YOU CAN PLAY IT ON"}</span>${p.links.map(l => `<a href="${l.url}" target="_blank" rel="noopener">${l.label}</a>`).join("")}</div>` : ""}
     ${(p.details || []).map(t => typeof t === "string" ? `<p>${titled(t)}</p>`
       : t.strip ? `<div class="strip-wrap"><div class="strip">${t.strip.map(m => mediaHTML(typeof m === "string" ? { image: m } : m, p.title)).join("")}</div><button type="button" class="strip-btn prev" hidden aria-label="Previous pictures"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M44 6 L18 32 L44 58"/></svg></button><button type="button" class="strip-btn next" aria-label="More pictures"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M20 6 L46 32 L20 58"/></svg></button></div>`
+      : t.pair ? `<div class="media figure pair">${t.pair.map(m => `<div>${mediaHTML(m, p.title)}</div>`).join("")}</div>`
       : t.text ? `<div class="media figure split"><p>${titled(t.text)}</p><div>${mediaHTML(t, p.title + " screenshot")}</div></div>`
       : `<div class="media figure${t.size === "half" ? " half" : ""}">${mediaHTML(t, p.title + " screenshot")}</div>`).join("")}
     ${(p.media || []).length ? `<div class="media">${p.media.map(m => mediaHTML(m, p.title + " screenshot")).join("")}</div>` : ""}
