@@ -161,6 +161,7 @@ body.locked{ overflow:hidden; }
 }
 .panel p{ margin:0 0 14px; max-width:68ch; font-size:17px; }
 .panel .detail p{ font-size:19px; }
+.panel .detail p a{ color:var(--title); font-weight:500; }
 .panel .detail p:has(> b:first-child){ margin-top:2em; }
 .panel .detail p > b:first-child{ font-size:1.22em; display:inline-block; padding-bottom:.1em; margin-bottom:.45em; border-bottom:2px solid var(--title); }   /* the little title of each section, with a line under it */
 .panel .meta{ display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:10px 20px; margin:0 0 18px; padding:12px 14px; border-radius:10px; background:color-mix(in srgb,var(--panel-ink) 6%,transparent); font-size:15px; }
@@ -186,6 +187,8 @@ body.locked{ overflow:hidden; }
 .lb-count{ position:absolute; bottom:clamp(8px,2vh,22px); left:50%; transform:translateX(-50%); padding:3px 12px; border-radius:999px; background:rgba(0,0,0,.55); color:#fff; font-size:14px; font-weight:500; }
 .lightbox img{ max-width:100%; max-height:100%; object-fit:contain; border-radius:8px; box-shadow:0 20px 60px rgba(0,0,0,.6); }
 .panel video.gif{ width:100%; border-radius:10px; display:block; background:#000; }
+.panel .media .embed{ aspect-ratio:16/9; }
+.panel .media .embed iframe{ width:100%; height:100%; border:0; border-radius:10px; background:#fff; display:block; }
 .game{ position:relative; aspect-ratio:16/10; border-radius:10px; overflow:hidden; background:#231F20; }
 .game iframe{ position:absolute; inset:0; width:100%; height:100%; border:0; }
 .game-play{ position:absolute; inset:0; width:100%; height:100%; padding:0; border:0; background:#000; cursor:pointer; }
@@ -320,6 +323,8 @@ body.editing .editbar{ display:block; }
 .editbar .keys{ color:var(--panel-muted); font-size:13px; margin-top:6px; }
 .editbar kbd{ font:inherit; padding:0 5px; border:1px solid var(--line); border-radius:4px; }
 </style>
+<!-- visit counter, sent through our own Cloudflare Worker (cloudflare/goatcounter-worker.js) so ad blockers do not stop it -->
+<script data-goatcounter="https://ignavilla-stats.ignavilla-urbina.workers.dev/m" async src="https://ignavilla-stats.ignavilla-urbina.workers.dev/m.js"></script>
 </head>
 <body>
 <h1 class="sr-only">Ignacio — Portfolio</h1>
@@ -407,6 +412,16 @@ body.editing .editbar{ display:block; }
 </div>
 
 <script>
+// Visit statistics (GoatCounter: no cookies). track("kind/name") counts one event; it never breaks the page if the counter is blocked.
+const track = (path, title) => { try { if (window.goatcounter && goatcounter.count) goatcounter.count({ path, title: title || path, event: true }); } catch (e) {} };
+document.addEventListener("click", e => {        // contact card: email, LinkedIn, CV
+  const t = e.target.closest && e.target.closest("#contactEmail, #copyEmail, #contactLinkedin, #cvDownloadContact, #cvDownload");
+  if (t) track("link/" + ({ contactEmail: "email", copyEmail: "copy email", contactLinkedin: "LinkedIn", cvDownloadContact: "CV download", cvDownload: "CV download" })[t.id]);
+});
+const trackedProject = () => { const t = document.getElementById("ptitle"); return t ? t.textContent : "page"; };
+// time spent with the page in view: one event each time a milestone is passed
+(() => { let secs = 0; const marks = { 30: "30 seconds", 60: "1 minute", 120: "2 minutes", 300: "5 minutes", 600: "10 minutes" };
+  setInterval(() => { if (document.visibilityState !== "visible") return; secs++; if (marks[secs]) track("time/" + marks[secs]); }, 1000); })();
 /* ═══════════════════════════════════════════════════════════════
    1. PICTURES — the desk stays fixed; everything else is a transparent
    layer drawn on top. Each layer is a LIST of frames; the page cycles
@@ -511,6 +526,8 @@ const sevenDays = {
     { image: encodeURI(G7 + "7DaysImage2.webp") },
     "<b>More.</b> Obviously, this is just the tip of the iceberg. I have SO MUCH more to talk about, so if you are interested, just ask me about it. I'm always super excited to talk about this passion project of mine.",
     "Right now I'm working with an incredible team to make this possible. I will update this page on December 15.",
+    "If you want a little preview of what we are doing right now, check out our <a href=\"https://miro.com/app/board/uXjVHBHhyZU=/?share_link_id=728127241735\" target=\"_blank\" rel=\"noopener\">Miro board</a>:",
+    { iframe: "https://miro.com/app/live-embed/uXjVHBHhyZU=/?embedAutoplay=true", title: "7 Days board on Miro" },
   ],
   links: [ { label: "itch.io", url: "https://ignavilla.itch.io/unreachedpeak" } ],
 };
@@ -566,6 +583,9 @@ const roboCoach = {
   summary: "A robot who was passed from hand to hand and finally abandoned, and who wears the story of every owner in his marks.",
   thumb: { video: encodeURI(G3 + "Robo/robo.mp4"), poster: encodeURI(G3 + "Robo/poster.webp") },
   meta: { Modeling: "Blender", Texturing: "Substance Painter", Rendering: "Unity" },
+  afterLead: [ { sketchfab: "d1e385043046495d86996e3a03dcc246", poster: encodeURI(G3 + "Robo/robo1.webp") } ],   // Sketchfab preview, right under the video
+  linksLabel: "YOU CAN SEE IT IN 3D ON",
+  links: [ { label: "Sketchfab", url: "https://sketchfab.com/3d-models/russiancoach-d1e385043046495d86996e3a03dcc246" } ],
   details: [
     "<b>The story.</b> Robo Coach has passed from hand to hand, and has been abandoned more than once. Nobody kept him for long, but everyone left something behind. Every scratch, dent and faded mark on his body is a memory: a trace of the people who once relied on him, of the places he stood in, and of the hands that finally let him go. He cannot tell his past out loud, so he wears it.",
   ],
@@ -588,6 +608,10 @@ const desk = {
   summary: "A Frost Ogre's workshop, where he sculpts the human he loves again and again, because it is never perfect.",
   thumb: { image: encodeURI(G3 + "Desk/desk2.webp"), full: encodeURI(G3 + "Desk/desk2-full.webp") },
   meta: { Modeling: "Blender", Texturing: "Substance Painter", Lighting: "Unity" },
+  // Sketchfab preview, right under the top picture: it appears as soon as the model's id (the long code at the end of its Sketchfab address) is written here.
+  afterLead: [ { sketchfab: "89c972463c084ff896f5fed0c14ee28b", poster: encodeURI(G3 + "Desk/desk2.webp") } ].filter(m => m.sketchfab),
+  linksLabel: "YOU CAN SEE IT IN 3D ON",
+  links: [ { label: "Sketchfab", url: "https://sketchfab.com/3d-models/froststonemason-89c972463c084ff896f5fed0c14ee28b" } ],
   details: [
     "<b>The story.</b> In the mountains lives a Frost Ogre who is in love with a human. He knows he can never be with her, but her beauty is so overwhelming that he can't stop sculpting her again and again. No matter how many times he carves her, he has to start over, because it is never perfect.",
   ],
@@ -741,7 +765,11 @@ for (const h of hotspots){
 // --- windows ---
 function mediaHTML(m, alt){
   if (m.video) return `<div class="vbox"><video class="video" controls playsinline preload="none"${m.poster ? ` poster="${m.poster}"` : ""} src="${m.video}"></video><span class="vhit"></span><span class="vplay"></span></div>`;
-  if (m.game) return `<div class="game"><button type="button" class="game-play" data-game="${m.game}" aria-label="Play ${alt} here"><img src="${m.poster}" alt=""><span class="game-btn">&#9654; Play it here</span></button></div><p class="game-note">Made for a computer: mouse and keyboard. <a href="${m.game}" target="_blank" rel="noopener">Open it in its own tab</a>.</p>`;
+  if (m.sketchfab){                                                                  // the 3D preview is already there from the start
+    const u = `https://sketchfab.com/models/${m.sketchfab}/embed?autostart=1&ui_theme=dark`;
+    return `<div class="game"><iframe src="${u}" title="${alt} in 3D" loading="lazy" allow="autoplay; fullscreen; xr-spatial-tracking" allowfullscreen></iframe></div><p class="game-note">Drag to turn the model around. <a href="https://sketchfab.com/3d-models/${m.sketchfab}" target="_blank" rel="noopener">Open it in its own tab</a>.</p>`;
+  }
+  if (m.game) return `<div class="game"><button type="button" class="game-play" data-game="${m.game}" aria-label="Play ${alt} here"><img src="${m.poster}" alt=""><span class="game-btn">&#9654; Play it here</span></button></div><p class="game-note">${m.note || "Made for a computer: mouse and keyboard."} <a href="${m.game}" target="_blank" rel="noopener">Open it in its own tab</a>.</p>`;
   if (m.loop) return `<video class="gif" src="${m.loop}" autoplay loop muted playsinline preload="auto" disablepictureinpicture aria-label="${alt}"></video>`;   // plays by itself, like a GIF
   if (m.iframe) return `<div class="embed"><iframe src="${m.iframe}" title="${m.title || alt}" allowfullscreen loading="lazy"></iframe></div>`;
   if (m.youtube !== undefined) return m.youtube
@@ -778,7 +806,7 @@ function projectHTML(p){
     <div class="lead${p.leadSize === "small" ? " small" : ""}">${mediaHTML(p.lead || p.thumb || { image: "" }, p.title)}</div>
     ${(p.afterLead || []).map(m => mediaHTML(m, p.title)).join("")}
     ${Object.keys(p.meta || {}).length ? `<div class="meta">${Object.entries(p.meta).map(([k,v]) => `<div><b>${k}</b>${v}</div>`).join("")}</div>` : ""}
-    ${(p.links || []).length ? `<div class="links"><span class="links-label">YOU CAN PLAY IT ON</span>${p.links.map(l => `<a href="${l.url}" target="_blank" rel="noopener">${l.label}</a>`).join("")}</div>` : ""}
+    ${(p.links || []).length ? `<div class="links"><span class="links-label">${p.linksLabel || "YOU CAN PLAY IT ON"}</span>${p.links.map(l => `<a href="${l.url}" target="_blank" rel="noopener">${l.label}</a>`).join("")}</div>` : ""}
     ${(p.details || []).map(t => typeof t === "string" ? `<p>${titled(t)}</p>`
       : t.strip ? `<div class="strip-wrap"><div class="strip">${t.strip.map(m => mediaHTML(typeof m === "string" ? { image: m } : m, p.title)).join("")}</div><button type="button" class="strip-btn prev" hidden aria-label="Previous pictures"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M44 6 L18 32 L44 58"/></svg></button><button type="button" class="strip-btn next" aria-label="More pictures"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M20 6 L46 32 L20 58"/></svg></button></div>`
       : t.text ? `<div class="media figure split"><p>${titled(t.text)}</p><div>${mediaHTML(t, p.title + " screenshot")}</div></div>`
@@ -814,6 +842,7 @@ function showList(){
 }
 function showProject(i){
   inner.innerHTML = projectHTML(currentContent.projects[i]);
+  track("project/" + currentContent.projects[i].title);
   const gifs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.play().catch(() => {}); else e.target.pause(); }), { threshold: .15 });
   inner.querySelectorAll("video.gif").forEach(v => gifs.observe(v));
   panel.classList.add("detailing"); inner.scrollTop = 0;
@@ -830,6 +859,7 @@ function setScreenOrigin(h){
 }
 function openWindow(h){
   const c = content[h.id]; if (!c) return;
+  track("room/" + h.id);
   currentContent = c; showList(); openHotspot = h;
   lastFocus = document.activeElement;
   setScreenOrigin(h);                                              // settle the starting point, then grow
@@ -855,8 +885,12 @@ function lbShow(i){
   }
   document.getElementById("lbCount").textContent = `${lbIndex + 1} / ${lbImages.length}`;
 }
+inner.addEventListener("click", e => {          // clicks on outgoing links (itch.io, Sketchfab, Miro ...)
+  const a = e.target.closest(".links a, .game-note a, .detail p a"); if (a) track("link/" + trackedProject() + " - " + a.textContent.trim());
+});
 inner.addEventListener("click", e => {          // the playable build starts only when asked
   const b = e.target.closest(".game-play"); if (!b) return;
+  track("play/" + trackedProject());
   const f = document.createElement("iframe"); f.src = b.dataset.game; f.title = "PitOut"; f.allow = "fullscreen; autoplay; gamepad"; f.allowFullscreen = true;
   b.parentNode.replaceChildren(f); f.focus();
 });
@@ -865,6 +899,7 @@ inner.addEventListener("click", e => {
   lbImages = [...inner.querySelectorAll(".lead img, .media img, .strip img")]; lbIndex = lbImages.indexOf(img);
   lightbox.classList.toggle("single", lbImages.length < 2);
   lbShow(lbIndex); lightbox.classList.add("open");
+  track("zoom/" + trackedProject());
 });
 lightbox.addEventListener("click", () => lightbox.classList.remove("open"));
 // Picture rows: the side buttons slide the row; they hide at either end, and a picture that fails to load is removed.
@@ -893,6 +928,7 @@ inner.addEventListener("click", e => {
 });
 for (const ev of ["play", "pause", "ended"]) inner.addEventListener(ev, e => {
   const box = e.target.closest && e.target.closest(".vbox"); if (box) box.classList.toggle("playing", ev === "play");
+  if (box && ev === "play" && !e.target.dataset.counted){ e.target.dataset.counted = "1"; track("video/" + trackedProject()); }
 }, true);
 // --- About me ---
 // Edit the words here. Each line is one click. A line is a string, or { t, pose } to show another picture of Ignacio
@@ -960,6 +996,7 @@ function abNext(){
   else if (abMode !== "ask") abAsk();                                // after the last line: back to the question
 }
 function openAbout(){
+  track("room/about-me");
   lastFocus = document.activeElement;
   abQueue = ABOUT.intro.slice(); abMode = "intro"; aboutEl.classList.remove("asking");
   aboutEl.classList.add("open"); aboutEl.setAttribute("aria-hidden", "false"); lockBody();
@@ -992,6 +1029,7 @@ for (const id of ["cvDownload", "cvDownloadContact"]){
 }
 let cvFocus = null;
 function openCV(){
+  track("room/cv");
   cvFocus = document.activeElement;
   cvBackdrop.classList.add("open"); cvBackdrop.setAttribute("aria-hidden", "false"); lockBody();
   setTimeout(() => document.getElementById("cvClose").focus({ preventScroll: true }), 120);
@@ -1010,6 +1048,7 @@ const copyBtn = document.getElementById("copyEmail");
 contactEmailEl.textContent = contactInfo.email; contactEmailEl.href = "mailto:" + contactInfo.email;
 document.getElementById("contactLinkedin").href = contactInfo.linkedin;
 function openContact(){
+  track("room/contact");
   lastFocus = document.activeElement;
   contactBackdrop.classList.add("open"); contactBackdrop.setAttribute("aria-hidden", "false"); lockBody();
   setTimeout(() => document.getElementById("contactClose").focus({ preventScroll: true }), 120);
